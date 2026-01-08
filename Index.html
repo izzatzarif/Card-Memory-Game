@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Emma!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #87CEEB 0%, #FFB6C1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            width: 400px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .birthday-icon {
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        .main-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4A90E2;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .name {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #4A90E2, #FF69B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .click-hint {
+            font-size: 0.9rem;
+            color: #999;
+            font-style: italic;
+            animation: pulse 2s infinite;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+        }
+
+        .confetti.active {
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        .balloon {
+            position: absolute;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .balloon-1 {
+            top: 20px;
+            left: 30px;
+            animation-delay: 0s;
+        }
+
+        .balloon-2 {
+            top: 40px;
+            right: 30px;
+            animation-delay: 1s;
+        }
+
+        .balloon-3 {
+            bottom: 100px;
+            left: 20px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                width: 90vw;
+                height: 80vh;
+                padding: 30px;
+            }
+            
+            .main-text {
+                font-size: 2rem;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" onclick="celebrate()">
+        <!-- Floating Balloons -->
+        <svg class="balloon balloon-1" width="40" height="60" viewBox="0 0 40 60">
+            <ellipse cx="20" cy="20" rx="15" ry="20" fill="#FF69B4" stroke="#FF1493" stroke-width="2"/>
+            <line x1="20" y1="40" x2="20" y2="55" stroke="#8B4513" stroke-width="2"/>
+        </svg>
+
+        <svg class="balloon balloon-2" width="40" height="60" viewBox="0 0 40 60">
+            <ellipse cx="20" cy="20" rx="15" ry="20" fill="#4A90E2" stroke="#1E90FF" stroke-width="2"/>
+            <line x1="20" y1="40" x2="20" y2="55" stroke="#8B4513" stroke-width="2"/>
+        </svg>
+
+        <svg class="balloon balloon-3" width="40" height="60" viewBox="0 0 40 60">
+            <ellipse cx="20" cy="20" rx="15" ry="20" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+            <line x1="20" y1="40" x2="20" y2="55" stroke="#8B4513" stroke-width="2"/>
+        </svg>
+
+        <!-- Birthday Cake Icon -->
+        <svg class="birthday-icon" width="80" height="80" viewBox="0 0 80 80">
+            <!-- Cake Base -->
+            <rect x="15" y="45" width="50" height="25" fill="#D2691E" stroke="#8B4513" stroke-width="2" rx="5"/>
+            <!-- Cake Top -->
+            <rect x="20" y="35" width="40" height="15" fill="#FFB6C1" stroke="#FF69B4" stroke-width="2" rx="3"/>
+            <!-- Candles -->
+            <rect x="30" y="25" width="3" height="15" fill="#FFFF00"/>
+            <rect x="40" y="25" width="3" height="15" fill="#FFFF00"/>
+            <rect x="50" y="25" width="3" height="15" fill="#FFFF00"/>
+            <!-- Flames -->
+            <ellipse cx="31.5" cy="22" rx="2" ry="4" fill="#FF4500"/>
+            <ellipse cx="41.5" cy="22" rx="2" ry="4" fill="#FF4500"/>
+            <ellipse cx="51.5" cy="22" rx="2" ry="4" fill="#FF4500"/>
+            <!-- Decorations -->
+            <circle cx="25" cy="42" r="2" fill="#FF1493"/>
+            <circle cx="35" cy="42" r="2" fill="#00CED1"/>
+            <circle cx="45" cy="42" r="2" fill="#FF1493"/>
+            <circle cx="55" cy="42" r="2" fill="#00CED1"/>
+        </svg>
+
+        <div class="main-text">Happy Birthday</div>
+        <div class="name">Emma</div>
+        <div class="message">
+            Wishing you a day filled with happiness<br>
+            and a year filled with joy!<br>
+            May all your dreams come true! 🎉
+        </div>
+        <div class="click-hint">Click anywhere to celebrate! ✨</div>
+    </div>
+
+    <script>
+        let celebrationCount = 0;
+
+        function celebrate() {
+            celebrationCount++;
+            
+            // Create confetti burst
+            createConfetti();
+            
+            // Add special effects for multiple clicks
+            if (celebrationCount >= 3) {
+                createFireworks();
+            }
+            
+            // Animate the card
+            const card = document.querySelector('.card');
+            card.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function createConfetti() {
+            const colors = ['#FF69B4', '#4A90E2', '#FFD700', '#FF6347', '#98FB98', '#DDA0DD'];
+            const card = document.querySelector('.card');
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Trigger animation
+                    setTimeout(() => {
+                        confetti.classList.add('active');
+                    }, 10);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        if (confetti.parentNode) {
+                            confetti.parentNode.removeChild(confetti);
+                        }
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        function createFireworks() {
+            const card = document.querySelector('.card');
+            
+            // Create SVG firework
+            const firework = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            firework.style.position = 'absolute';
+            firework.style.top = '20%';
+            firework.style.left = '50%';
+            firework.style.transform = 'translate(-50%, -50%)';
+            firework.style.width = '200px';
+            firework.style.height = '200px';
+            firework.style.pointerEvents = 'none';
+            firework.style.zIndex = '1000';
+            
+            // Create radiating lines
+            for (let i = 0; i < 12; i++) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                const angle = (i * 30) * Math.PI / 180;
+                const x2 = 100 + Math.cos(angle) * 80;
+                const y2 = 100 + Math.sin(angle) * 80;
+                
+                line.setAttribute('x1', '100');
+                line.setAttribute('y1', '100');
+                line.setAttribute('x2', '100');
+                line.setAttribute('y2', '100');
+                line.setAttribute('stroke', '#FFD700');
+                line.setAttribute('stroke-width', '3');
+                line.setAttribute('opacity', '0');
+                
+                firework.appendChild(line);
+                
+                // Animate line
+                setTimeout(() => {
+                    line.style.transition = 'all 0.8s ease-out';
+                    line.setAttribute('x2', x2);
+                    line.setAttribute('y2', y2);
+                    line.setAttribute('opacity', '1');
+                    
+                    setTimeout(() => {
+                        line.setAttribute('opacity', '0');
+                    }, 400);
+                }, i * 50);
+            }
+            
+            document.body.appendChild(firework);
+            
+            // Remove firework after animation
+            setTimeout(() => {
+                if (firework.parentNode) {
+                    firework.parentNode.removeChild(firework);
+                }
+            }, 2000);
+        }
+
+        // Add some initial floating animation to balloons
+        document.addEventListener('DOMContentLoaded', function() {
+            const balloons = document.querySelectorAll('.balloon');
+            balloons.forEach((balloon, index) => {
+                balloon.style.animationDelay = index * 0.5 + 's';
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97689f242377fdab',t:'MTc1NjQzNDU3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

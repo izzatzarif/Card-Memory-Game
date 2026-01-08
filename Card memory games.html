@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Connect - Memory Matching Ice Breaker</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .game-area {
+            padding: 40px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.3);
+        }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .card.flipped {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            animation: flip 0.6s ease-in-out;
+        }
+        
+        .card.matched {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            animation: match 0.8s ease-in-out;
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .card.flipped .card-back,
+        .card.matched .card-back {
+            opacity: 0;
+        }
+        
+        @keyframes flip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0deg); }
+        }
+        
+        @keyframes match {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .question-section {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .question-section h3 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+            color: #2d3436;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 184, 148, 0.4);
+        }
+        
+        .btn.secondary {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.3);
+        }
+        
+        .btn.secondary:hover {
+            box-shadow: 0 8px 20px rgba(116, 185, 255, 0.4);
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .celebration h2 {
+            color: #00b894;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .game-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .game-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Team Connect</h1>
+            <p>Memory Matching Ice Breaker Game</p>
+        </div>
+        
+        <div class="game-area">
+            <div class="stats">
+                <div class="stat-item">
+                    <span>Moves: </span><span id="moves">0</span>
+                </div>
+                <div class="stat-item">
+                    <span>Matches: </span><span id="matches">0/6</span>
+                </div>
+                <div class="stat-item">
+                    <span>Time: </span><span id="timer">00:00</span>
+                </div>
+            </div>
+            
+            <div class="game-grid" id="gameGrid">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn" onclick="newGame()">🔄 New Game</button>
+                <button class="btn secondary" onclick="showQuestion()">💬 Get Question</button>
+            </div>
+            
+            <div class="question-section">
+                <h3>🗣️ Ice Breaker Questions</h3>
+                <div class="question" id="currentQuestion">
+                    Click "Get Question" to start a conversation!
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="celebration" id="celebration">
+        <h2>🎉 Congratulations!</h2>
+        <p>You've completed the memory game!</p>
+        <p>Now use the ice breaker questions to connect with your team!</p>
+        <button class="btn" onclick="closeCelebration()">Continue</button>
+    </div>
+
+    <script>
+        const emojis = ['🚀', '💡', '🎯', '⭐', '🌟', '🔥'];
+        const questions = [
+            "What emoji best describes your morning?",
+            "What's a work skill you're proud of developing?",
+            "If you could have any superpower at work, what would it be?",
+            "What's your favorite way to celebrate small wins?",
+            "What's one thing that always makes you smile during the workday?",
+            "If your job was a movie genre, what would it be?",
+            "What's the best piece of advice you've received recently?",
+            "What's your go-to productivity hack?",
+            "If you could learn any new skill instantly, what would it be?",
+            "What's something you're looking forward to this week?"
+        ];
+        
+        let gameState = {
+            cards: [],
+            flippedCards: [],
+            matches: 0,
+            moves: 0,
+            startTime: null,
+            timer: null,
+            gameComplete: false
+        };
+        
+        function initGame() {
+            // Create pairs of emojis
+            const cardEmojis = [...emojis, ...emojis];
+            
+            // Shuffle the cards
+            for (let i = cardEmojis.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cardEmojis[i], cardEmojis[j]] = [cardEmojis[j], cardEmojis[i]];
+            }
+            
+            gameState.cards = cardEmojis;
+            gameState.flippedCards = [];
+            gameState.matches = 0;
+            gameState.moves = 0;
+            gameState.gameComplete = false;
+            
+            renderGame();
+            updateStats();
+            startTimer();
+        }
+        
+        function renderGame() {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            
+            gameState.cards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-back">?</div>
+                    <div class="card-front">${emoji}</div>
+                `;
+                card.onclick = () => flipCard(index);
+                grid.appendChild(card);
+            });
+        }
+        
+        function flipCard(index) {
+            if (gameState.gameComplete) return;
+            if (gameState.flippedCards.length >= 2) return;
+            if (gameState.flippedCards.includes(index)) return;
+            
+            const card = document.querySelectorAll('.card')[index];
+            card.classList.add('flipped');
+            gameState.flippedCards.push(index);
+            
+            if (gameState.flippedCards.length === 2) {
+                gameState.moves++;
+                updateStats();
+                
+                setTimeout(() => {
+                    checkMatch();
+                }, 1000);
+            }
+        }
+        
+        function checkMatch() {
+            const [first, second] = gameState.flippedCards;
+            const cards = document.querySelectorAll('.card');
+            
+            if (gameState.cards[first] === gameState.cards[second]) {
+                // Match found
+                cards[first].classList.add('matched');
+                cards[second].classList.add('matched');
+                gameState.matches++;
+                
+                if (gameState.matches === 6) {
+                    gameState.gameComplete = true;
+                    clearInterval(gameState.timer);
+                    setTimeout(() => {
+                        showCelebration();
+                    }, 500);
+                }
+            } else {
+                // No match
+                cards[first].classList.remove('flipped');
+                cards[second].classList.remove('flipped');
+            }
+            
+            gameState.flippedCards = [];
+            updateStats();
+        }
+        
+        function updateStats() {
+            document.getElementById('moves').textContent = gameState.moves;
+            document.getElementById('matches').textContent = `${gameState.matches}/6`;
+        }
+        
+        function startTimer() {
+            gameState.startTime = Date.now();
+            gameState.timer = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+        
+        function newGame() {
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+            }
+            initGame();
+        }
+        
+        function showQuestion() {
+            const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById('currentQuestion').textContent = randomQuestion;
+        }
+        
+        function showCelebration() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('celebration').style.display = 'block';
+        }
+        
+        function closeCelebration() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('celebration').style.display = 'none';
+        }
+        
+        // Initialize the game when page loads
+        initGame();
+        
+        // Show first question
+        showQuestion();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9769140321f07975',t:'MTc1NjQzOTM2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
